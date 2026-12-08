@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*mon-catcher*/(function(){var E=location.pathname.replace(/\/admin\/?$/,"/").replace(/[^\/]*$/,"")+"api/client-errors",n=0,seen={};
+function send(o){try{if(n>=10)return;var k=o.kind+o.message+o.url;if(seen[k])return;seen[k]=1;n++;o.page=location.href;o.time=new Date().toISOString();
+var b=JSON.stringify(o).slice(0,15000);if(navigator.sendBeacon&&navigator.sendBeacon(E,new Blob([b],{type:"application/json"})))return;_f(E,{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true}).catch(function(){})}catch(e){}}
+window.addEventListener("error",function(e){if(e.target&&e.target!==window&&e.target.src){send({kind:"resource",url:e.target.src,message:"failed to load "+e.target.tagName});return}send({kind:"error",message:String(e.message),url:e.filename+":"+e.lineno+":"+e.colno,stack:e.error&&e.error.stack||""})},true);
+window.addEventListener("unhandledrejection",function(e){var r=e.reason||{};send({kind:"promise",message:String(r.message||r),stack:r.stack||""})});
+var _f=window.fetch.bind(window);window.fetch=function(u,o){var url=String(u&&u.url||u);if(url.indexOf("client-errors")>=0)return _f(u,o);
+return _f(u,o).then(function(r){if(r.status>=500||r.status==0)send({kind:"fetch",url:url,message:"HTTP "+r.status});return r},function(err){send({kind:"fetch",url:url,message:"network error: "+err});throw err})}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oyin Luxe — Luxury Perfumes & Skincare, Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<meta name="description" content="Designer perfumes, perfume oils, body mists and skincare delivered across Lagos and Nigeria.">
+<style>
+/* ====== EDIT BRAND HERE: also search "Oyin Luxe" and WA_NUMBER in the script ====== */
+:root{--bg:#000000;--panel:#fffaf4;--gold:#5f4e46;--rose:#a88f79;--text:#ffffff;--muted:#6b5a50;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--gold);color:#fdf5eb;padding:8px;z-index:99}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:rgba(253,245,235,.7);backdrop-filter:blur(8px);border-bottom:1px solid #e3d6c4}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Great Vibes","Brush Script MT","Segoe Script",cursive;font-size:2.1rem;color:var(--gold);text-decoration:none;letter-spacing:.04em}
+nav ul{display:none;list-style:none;gap:24px}nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem}nav ul a:hover{color:var(--gold)}
+@media(min-width:800px){nav ul{display:flex}}
+.btn{display:inline-block;padding:13px 26px;border-radius:40px;text-decoration:none;font-weight:600;border:1px solid var(--gold);transition:.2s}
+.btn-gold{background:linear-gradient(135deg,#7a665c,#5f4e46);color:#1a120a;border:0}.btn-gold:hover{filter:brightness(1.08)}
+.btn-ghost{color:var(--gold)}.btn-ghost:hover{background:var(--gold);color:#fdf5eb}
+.hero{position:relative;overflow:hidden;padding:72px 0 64px;background:radial-gradient(ellipse at 75% 30%,rgba(255,192,219,.22),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(255,105,180,.18),transparent 50%)}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero{padding:110px 0}}
+.eyebrow{color:var(--rose);letter-spacing:.25em;text-transform:uppercase;font-size:.78rem}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem);margin:14px 0}.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);max-width:520px;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.bottle{max-width:340px;margin:auto;filter:drop-shadow(0 30px 50px rgba(255,105,180,.25))}
+section{padding:72px 0}
+.title{text-align:center;margin-bottom:40px}.title h2{font-size:clamp(1.8rem,5vw,2.6rem)}.title p{color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:800px){.cats{grid-template-columns:repeat(5,1fr)}}
+.cat{background:var(--panel);border:1px solid #e3d6c4;border-radius:16px;padding:24px 14px;text-align:center;text-decoration:none;transition:.2s}
+.cat:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cat .ic{font-size:1.8rem;display:block;margin-bottom:8px}.cat h3{font-size:1.05rem}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid #e3d6c4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center}
+.thumb svg{width:42%;height:auto}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:.72rem;color:var(--rose);text-transform:uppercase;letter-spacing:.15em}
+.price{font-family:var(--serif);color:var(--gold);font-size:1.3rem}.price small{font-family:var(--sans);font-size:.7rem;color:var(--muted);margin-left:6px}
+.card .btn{margin-top:auto;text-align:center;padding:10px;font-size:.9rem}
+.note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}
+.skin{background:linear-gradient(180deg,#efe3d4,#fdf5eb)}
+.skin .card{background:#f7eee3}
+.wholesale{text-align:center;background:linear-gradient(135deg,#2b1f14,#3a2420 60%,#1a1210);border-radius:24px;padding:56px 24px;border:1px solid #4a3626}
+.wholesale h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:12px}.wholesale ul{list-style:none;color:var(--muted);margin:18px 0 28px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px}
+.quotes{display:grid;gap:18px}@media(min-width:800px){.quotes{grid-template-columns:repeat(3,1fr)}}
+blockquote{background:var(--panel);border-left:3px solid var(--gold);border-radius:12px;padding:22px;color:var(--muted)}
+blockquote footer{margin-top:12px;color:var(--text);font-size:.9rem}
+.stars{color:var(--gold);letter-spacing:2px}
+details{background:var(--panel);border:1px solid #e3d6c4;border-radius:12px;margin-bottom:10px;padding:16px 20px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--gold)}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+.faq{max-width:760px;margin:auto}
+.foot{border-top:1px solid #e3d6c4;padding:48px 0 100px;color:var(--muted);font-size:.92rem}
+.foot .wrap{display:grid;gap:24px}@media(min-width:800px){.foot .wrap{grid-template-columns:2fr 1fr 1fr}}
+.ph{background:#e3d6c4;color:#5f4e46;font-size:.7rem;padding:1px 6px;border-radius:4px;margin-left:4px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;background:#25d366;color:#05310f;font-weight:700;padding:13px 18px;border-radius:40px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.fab svg{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.thumb{aspect-ratio:1/1;background:#fff;display:block}.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.mini{font-size:.8rem;color:var(--muted);text-align:center;margin-top:6px}
+.cartbtn{position:relative;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:40px;padding:7px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+#count{background:var(--gold);color:#fdf5eb;border-radius:20px;padding:0 7px;margin-left:4px;font-size:.8rem}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.2s;z-index:40}#shade.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#f7eee3;border-left:1px solid #d8c9b8;z-index:41;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}
+#drawer.open{transform:none}.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #d8c9b8}
+.dh button{background:none;border:0;color:#3e322c;font-size:1.6rem;cursor:pointer}
+#items{flex:1;overflow:auto;padding:10px 18px}.ci{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2a}
+.ci img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}.cn{flex:1;font-weight:600}
+.q{display:flex;align-items:center;gap:10px;margin-top:6px}.q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.1rem;cursor:pointer}
+.q .rm{width:auto;border:0;color:var(--muted);font-size:.8rem;text-decoration:underline;margin-left:auto}
+.df{padding:14px 18px;border-top:1px solid #d8c9b8;display:grid;gap:8px}.df input,.df textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #c9b8a6;background:#fdf5eb;color:#3e322c;font:inherit}
+#send{background:#25d366;color:#05310f;border:0;padding:14px;border-radius:40px;font-weight:700;font-size:1rem;cursor:pointer}#send:disabled{opacity:.5}
+.empty{color:var(--muted);padding:20px 0}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--gold);color:#fdf5eb;padding:10px 18px;border-radius:30px;font-weight:600;opacity:0;transition:.2s;z-index:50;pointer-events:none}#toast.show{opacity:1}
+button.btn{cursor:pointer;font:inherit;font-weight:600}
+.card.so .thumb img{filter:grayscale(1);opacity:.55}.card .thumb{position:relative}.sold{position:absolute;top:10px;left:10px;background:#fdf5eb;color:#5f4e46;border:1px solid #5f4e46;font-weight:700;font-size:.75rem;padding:4px 10px;border-radius:99px;letter-spacing:.05em}.card button:disabled{opacity:.45;cursor:not-allowed}.desc{font-size:.85rem;opacity:.8;margin:0 0 8px}
+.vs{position:relative}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative}.slide.vso img{filter:grayscale(1);opacity:.55}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#3e322c;font-size:1.3rem;line-height:1;cursor:pointer;z-index:2}.arr.l{left:8px}.arr.r{right:8px}
+.dots{display:flex;gap:6px;justify-content:center;padding:8px 0 0}.dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:#c9b8a6;cursor:pointer}.dots button.on{background:var(--gold);width:20px;border-radius:99px}
+.vname{font-weight:700}
+.scents{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.scents .slbl{width:100%;font-size:.72rem;color:var(--rose);letter-spacing:.12em;text-transform:uppercase;margin:0 0 2px}
+.scents button{padding:8px 14px;border-radius:99px;border:1px solid #c9b8a6;background:transparent;color:#3e322c;font-weight:600;cursor:pointer;font-size:.85rem;-webkit-tap-highlight-color:transparent}
+.scents button.on{border-color:var(--gold);background:var(--gold);color:#fdf5eb}
+.scents button.so{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.sizes{display:flex;gap:8px;margin:4px 0 8px}.sizes button{flex:1;padding:8px;border-radius:10px;border:1px solid #c9b8a6;background:transparent;color:#3e322c;font-weight:600;cursor:pointer}.sizes button.on{border-color:var(--gold);background:var(--gold);color:#fdf5eb}
+.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.desc.open{display:block}.more{background:none;border:0;color:#5f4e46;font-size:.8rem;padding:0;margin:-6px 0 8px;cursor:pointer;text-decoration:underline;width:auto}.chipbar{position:sticky;top:var(--hh,64px);z-index:40;background:rgba(253,245,235,.85);backdrop-filter:blur(6px);border-bottom:1px solid #5f4e4633}.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;border:1px solid #5f4e46;background:#fdf5eb;color:#3e322c;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer;white-space:nowrap}.chips button.on{background:#5f4e46;color:#fdf5eb}.shopsec{scroll-margin-top:190px}
+
+picture{display:block;width:100%;height:100%}
+.trust{background:#5f4e46;color:#fdf5eb;font-weight:700;font-size:.85rem}.trust .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 16px;white-space:nowrap;scrollbar-width:none;justify-content:flex-start}.trust .wrap::-webkit-scrollbar{display:none}@media(min-width:800px){.trust .wrap{justify-content:center}}
+.filters{display:flex;gap:8px;padding:0 16px 10px;align-items:center}.filters input,.filters select{background:#f7eee3;border:1px solid #c9b8a6;color:#3e322c;border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;min-width:0}.filters input{flex:1}.filters select{flex:none;max-width:32%}
+.badges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;z-index:1}.bdg{background:#5f4e46;color:#fdf5eb;font-weight:800;font-size:.68rem;padding:3px 9px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}.bdg.n{background:#fff;color:#fdf5eb}
+.pr{font-family:var(--serif);color:var(--gold);font-size:1.25rem;margin:2px 0 6px}.pr.req{font-family:var(--sans);font-size:.9rem;color:var(--rose)}
+.noresult{text-align:center;color:var(--muted);padding:40px 0}
+.view{position:fixed;inset:0;z-index:60;background:#f5eadc;overflow:auto;display:none;-webkit-overflow-scrolling:touch}.view.open{display:block}
+.vh{position:sticky;top:0;z-index:2;background:#fdf5eb;border-bottom:1px solid #5f4e4633;display:flex;align-items:center;gap:10px;padding:12px 16px}.vh button{background:none;border:1px solid #c9b8a6;color:#3e322c;border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}.vh h2{font-size:1.25rem;flex:1}
+.vb{max-width:560px;margin:auto;padding:16px 16px 60px}
+.box{background:var(--panel);border:1px solid #e3d6c4;border-radius:16px;padding:16px;margin-bottom:14px}.box h3{font-size:1.05rem;margin-bottom:10px}
+.fl{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 4px}.fl b{color:#5f4e46}
+.vb input,.vb select,.vb textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #c9b8a6;background:#fdf5eb;color:#3e322c;font:inherit;font-size:16px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:.95rem}.line span:last-child{text-align:right;white-space:nowrap}.line.tot{border-top:1px solid #d8c9b8;margin-top:6px;padding-top:10px;font-weight:700;font-size:1.05rem}.mut{color:var(--muted)}
+.pay label{display:flex;gap:12px;align-items:flex-start;border:1px solid #c9b8a6;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}.pay label:has(input:checked){border-color:#5f4e46;background:#5f4e461a}.pay input{width:auto;margin-top:4px;accent-color:#5f4e46}.pay small{display:block;color:var(--muted)}
+.bigbtn{display:block;width:100%;text-align:center;padding:15px;border-radius:40px;border:0;font:700 1rem var(--sans);cursor:pointer;text-decoration:none;margin-top:10px}.bp{background:linear-gradient(135deg,#7a665c,#5f4e46);color:#1a120a}.bw{background:#25d366;color:#05310f}.bo{background:none;border:1px solid #5f4e46;color:#5f4e46}.bigbtn:disabled{opacity:.5}
+.err{color:#ff6b9f;font-size:.9rem;margin-top:8px;min-height:1em}
+.ok{text-align:center;padding:10px 0 4px}.ok .ic{font-size:2.6rem}.ok h3{font-size:1.5rem;margin:6px 0}.ono{display:inline-block;background:#5f4e46;color:#fdf5eb;font-weight:800;padding:6px 16px;border-radius:99px;font-size:1.1rem;letter-spacing:.05em;margin:4px 0}
+.bank div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #d8c9b8}.bank b{user-select:all}.copy{background:none;border:1px solid #c9b8a6;color:#3e322c;border-radius:8px;font-size:.75rem;padding:2px 8px;margin-left:6px;cursor:pointer}
+.tl{list-style:none;position:relative;margin:6px 0 0 6px}.tl li{position:relative;padding:0 0 18px 26px;color:#777}.tl li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid #c9b8a6;background:#fdf5eb}.tl li::after{content:"";position:absolute;left:7px;top:20px;bottom:0;width:2px;background:#d8c9b8}.tl li:last-child::after{display:none}.tl li.done{color:#3e322c}.tl li.done::before{background:#5f4e46;border-color:#5f4e46}.tl li.cur b{color:#5f4e46}.tl small{display:block;color:var(--muted)}
+.revs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.rev{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--panel);border-left:3px solid #5f4e46;border-radius:12px;padding:16px;color:var(--muted)}.rev img{width:100%;border-radius:10px;display:block;margin-bottom:8px;background:#e3d6c4}.rev footer{color:#3e322c;margin-top:8px;font-size:.9rem}
+.info{display:grid;gap:14px}@media(min-width:800px){.info{grid-template-columns:1fr 1fr}}.info .box p{color:var(--muted);white-space:pre-line}
+.dsum{padding:4px 0 2px}.dsum .line{padding:2px 0}
+.hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hrow .card{flex:0 0 min(240px,70%);scroll-snap-align:start}
+/* ===== Quiet-luxury theme (cream / beige / taupe / brown) ===== */
+:root{--bg:#fdf5eb;--panel:rgba(255,250,244,.62);--gold:#5f4e46;--rose:#a88f79;--text:#3e322c;--muted:#6b5a50}
+body{background:radial-gradient(1200px 700px at 85% -10%,rgba(168,143,121,.28),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(227,214,196,.9),transparent 60%),linear-gradient(170deg,#fdf5eb 0%,#f5eadc 45%,#e3d6c4 100%) fixed;color:var(--text)}
+header{background:rgba(253,245,235,.7)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid rgba(95,78,70,.12)!important}
+.hero{background:none}
+.card,.cat,.skin .card{background:var(--panel)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 10px 30px rgba(95,78,70,.1)}
+.skin{background:linear-gradient(180deg,rgba(227,214,196,.45),rgba(253,245,235,.2))}
+.btn{border-radius:999px}
+.btn-gold{background:#5f4e46!important;color:#fdf5eb!important;box-shadow:0 8px 22px rgba(95,78,70,.28)}
+.btn-ghost{color:#5f4e46;border-color:#5f4e46}.btn-ghost:hover{background:#5f4e46;color:#fdf5eb}
+.price{color:#5f4e46}
+.arr{background:rgba(253,245,235,.85)!important;color:#3e322c!important}
+.skip:focus{color:#fdf5eb}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="logo">Oyin Luxe</a>
+<ul><li><a href="#featured">Perfumes</a></li><li><a href="#sprays">Body Sprays</a></li><li><a href="#rollons">Roll-ons</a></li><li><a href="#skincare">Skincare</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul>
+<span style="display:flex;gap:8px;align-items:center"><a href="#track" class="cartbtn" style="text-decoration:none;border-color:#c9b8a6;color:#3e322c">Track</a><button class="cartbtn" onclick="openCart(true)" aria-label="Open cart">🛒<span id="count">0</span></button></span>
+</nav></header>
+<div class="trust"><div class="wrap"><span>✔ 100% original perfumes</span><span>🚚 Fast Lagos delivery</span><span>📦 Nationwide shipping</span><span>🔒 Secure checkout</span></div></div>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div>
+<span class="eyebrow">Lagos · Luxury Fragrance House</span>
+<h1>Wear a scent they <em>remember.</em></h1>
+<p>Authentic designer perfumes, body sprays and gentle skincare, delivered across Lagos and nationwide.</p>
+<div class="cta"><a class="btn btn-gold" href="#featured">Shop now</a><a class="btn btn-ghost" href="#track">Track my order</a></div>
+</div>
+<svg class="bottle" viewBox="0 0 300 380" role="img" aria-label="Illustration of a gold perfume bottle">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf5eb"/><stop offset=".5" stop-color="#5f4e46"/><stop offset="1" stop-color="#5f4e46"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d6c4" stop-opacity=".9"/><stop offset="1" stop-color="#a88f79" stop-opacity=".85"/></linearGradient></defs>
+<rect x="120" y="20" width="60" height="55" rx="8" fill="url(#g)"/><rect x="132" y="75" width="36" height="25" fill="#a88f79"/>
+<rect x="45" y="100" width="210" height="260" rx="40" fill="url(#gl)" stroke="url(#g)" stroke-width="5"/>
+<rect x="70" y="125" width="30" height="200" rx="15" fill="#fff" opacity=".18"/>
+<text x="150" y="248" text-anchor="middle" font-family="Brush Script MT,Segoe Script,cursive" font-style="italic" font-size="34" fill="#2a1712">Oyin Luxe</text>
+<text x="150" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="4" fill="#2a1712">EAU DE PARFUM</text>
+</svg>
+</div></section>
+
+<div class="chipbar"><div class="wrap chips" id="chips"><button class="on" data-f="all">All</button><button data-f="featured">Perfumes</button><button data-f="sprays">Body Sprays &amp; Mists</button><button data-f="rollons">Roll-ons</button><button data-f="skincare">Skincare</button></div>
+<div class="wrap filters"><input id="q" type="search" placeholder="🔍 Search" aria-label="Search" oninput="F.q=this.value;draw()"><select id="fg" aria-label="Gender" onchange="F.g=this.value;draw()"><option value="">For: all</option><option value="men">Men</option><option value="women">Women</option><option value="unisex">Unisex</option></select><select id="fb" aria-label="Brand" onchange="F.b=this.value;draw()"><option value="">All brands</option></select></div></div>
+
+<section id="best" class="shopsec" hidden style="padding-bottom:10px"><div class="wrap">
+<div class="title" style="margin-bottom:20px"><h2>Best sellers</h2><p>What everyone's ordering right now.</p></div>
+<div class="hrow" id="bestg"></div></div></section>
+<p class="noresult wrap" id="noresult" hidden>No products match your search. <a href="#" onclick="clearF();return false" style="color:#5f4e46">Clear filters</a></p>
+<section id="featured" class="shopsec"><div class="wrap">
+<div class="title"><h2>Our Perfumes</h2><p>Choose your version and size, then check out.</p></div>
+<div class="grid" id="products"></div>
+</div></section>
+<section id="sprays" class="shopsec"><div class="wrap">
+<div class="title"><h2>Body Sprays &amp; Mists</h2><p>Light, fresh everyday scents — sprays and mists.</p></div>
+<div class="grid" id="sprayg"></div>
+</div></section>
+<section id="rollons" class="shopsec"><div class="wrap">
+<div class="title"><h2>Roll-ons</h2><p>Everyday underarm care.</p></div>
+<div class="grid" id="rollong"></div>
+</div></section>
+<section id="skincare" class="skin shopsec"><div class="wrap">
+<div class="title"><h2>Skincare &amp; Accessories</h2><p>A small, carefully chosen routine for Lagos weather.</p></div>
+<div class="grid" id="skin"></div>
+</div></section>
+
+<section id="wholesale"><div class="wrap"><div class="wholesale">
+<span class="eyebrow">For resellers</span>
+<h2>Start your own perfume business</h2>
+<p style="color:var(--muted);max-width:560px;margin:auto">Buy in bulk at wholesale rates and resell with confidence. Perfect for boutiques, campus vendors and online sellers.</p>
+<ul><li>✔ Tiered bulk pricing</li><li>✔ Nationwide waybill</li><li>✔ Reseller support</li></ul>
+<a class="btn btn-gold" href="#" data-wa="Hello Oyin Luxe, I'm interested in wholesale/reseller prices. Please send your price list.">Get the wholesale price list</a>
+</div></div></section>
+
+<section id="reviews" hidden><div class="wrap">
+<div class="title"><h2>What Customers Say</h2><p>Real messages from our customers.</p></div>
+<div class="revs" id="revs"></div></div></section>
+
+<section id="delivery"><div class="wrap">
+<div class="title"><h2>Delivery &amp; Returns</h2></div>
+<div class="info"><div class="box"><h3>🚚 Delivery</h3><p id="deltext"></p><div id="feelist" style="margin-top:10px"></div></div><div class="box"><h3>↩️ Returns &amp; our promise</h3><p id="rettext"></p></div></div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+<div class="title"><h2>Questions</h2></div>
+<details><summary>How do I order?</summary><p>Add items to your cart, tap Checkout, fill in your details and place your order. You'll get an order number to track it. You can also send the order on WhatsApp.</p></details>
+<details><summary>How do I pay?</summary><p id="faqpay">Bank transfer to our official business account shown after you order. Never pay into an account not shown on this site or confirmed by us.</p></details>
+<details><summary>Are your perfumes original?</summary><p>Yes — 100% original. We clearly label every product so you know exactly what you're buying.</p></details>
+<details><summary>How do I track my order?</summary><p>Tap “Track” at the top and enter your order number and phone number.</p></details>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div><a href="./" class="logo">Oyin Luxe</a><p style="margin-top:10px">Luxury fragrance &amp; skincare, Lagos.</p></div>
+<div><strong style="color:var(--text)">Contact</strong><p>WhatsApp: <a href="#" data-wa="Hello Oyin Luxe">0906 090 2563</a></p><p id="igline" hidden>Instagram: <a id="iglink" target="_blank" rel="noopener"></a></p></div>
+<div><strong style="color:var(--text)">Orders</strong><p><a href="#track">Track my order</a></p><p><a href="#delivery">Delivery &amp; returns</a></p><p>Mon–Sat · 9am–7pm</p></div>
+</div><p class="wrap" style="margin-top:24px;font-size:.8rem">© <span id="yr"></span> Oyin Luxe. All rights reserved.</p></footer>
+
+<a class="fab" href="#" data-wa="Hello Oyin Luxe, I'd like to order." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>WhatsApp</a>
+
+<div id="shade" onclick="openCart(false)"></div>
+<aside id="drawer" aria-label="Cart"><div class="dh"><h3>Your Cart</h3><button onclick="openCart(false)" aria-label="Close">×</button></div>
+<div id="items"></div><div class="df"><div class="dsum" id="dsum"></div>
+<button id="send" class="bigbtn bp" onclick="openCart(false);location.hash='checkout'">Checkout</button><a id="cwa" class="mini" href="#" target="_blank" rel="noopener">or send this cart on WhatsApp</a></div></aside><div id="toast"></div>
+
+<div class="view" id="v-checkout" role="dialog" aria-label="Checkout"><div class="vh"><button onclick="closeView()">‹ Back</button><h2>Checkout</h2></div><div class="vb">
+<div class="box"><h3>Your order</h3><div id="co-items"></div></div>
+<form id="cof" onsubmit="placeOrder(event)">
+<div class="box"><h3>Your details</h3>
+<label class="fl" for="co-name">Full name <b>*</b></label><input id="co-name" required autocomplete="name">
+<label class="fl" for="co-phone">Phone / WhatsApp number <b>*</b></label><input id="co-phone" type="tel" required autocomplete="tel" placeholder="e.g. 0803 000 0000">
+<label class="fl" for="co-email">Email (optional)</label><input id="co-email" type="email" autocomplete="email">
+</div>
+<div class="box"><h3>Delivery</h3>
+<label class="fl" for="co-area">Delivery area <b>*</b></label><select id="co-area" required onchange="coTotals()"></select>
+<label class="fl" for="co-addr">Delivery address <b>*</b></label><textarea id="co-addr" rows="2" required autocomplete="street-address" placeholder="House number, street, area, landmark"></textarea>
+<label class="fl" for="co-notes">Notes (optional)</label><textarea id="co-notes" rows="2" placeholder="e.g. preferred delivery time"></textarea>
+</div>
+<div class="box"><h3>Payment</h3><div class="pay" id="co-pay"></div></div>
+<div class="box"><div id="co-tot"></div></div>
+<button class="bigbtn bp" id="co-btn">Place order</button><p class="err" id="co-err"></p>
+</form></div></div>
+
+<div class="view" id="v-order" role="dialog" aria-label="Order confirmation"><div class="vh"><button onclick="closeView()">‹ Shop</button><h2>Order placed</h2></div><div class="vb" id="ord"></div></div>
+
+<div class="view" id="v-track" role="dialog" aria-label="Track order"><div class="vh"><button onclick="closeView()">‹ Shop</button><h2>Track your order</h2></div><div class="vb">
+<form class="box" onsubmit="doTrack(event)"><label class="fl" for="tr-no">Order number</label><input id="tr-no" placeholder="e.g. OL1005" required autocapitalize="characters"><label class="fl" for="tr-ph">Phone number used for the order</label><input id="tr-ph" type="tel" required><button class="bigbtn bp">Track order</button><p class="err" id="tr-err"></p></form>
+<div id="tr-res"></div></div></div>
+
+<script>
+const WA_NUMBER="2348000000000";   // placeholder: set the shop's WhatsApp number
+const products = [
+ {id:"khamrah",n:"Lattafa Khamrah",c:"Lattafa · Eau de Parfum",sizes:["50ml","100ml"],variants:[
+  {name:"Khamrah Original",image:"img/khamrah.jpg",description:"Sweet and spicy: cinnamon, dates and praline over warm vanilla and tonka.",available:true},
+  {name:"Khamrah Qahwa",image:"img/khamrah-qahwa.jpg",description:"Coffee twist: cardamom, ginger and cinnamon with roasted Arabica coffee and vanilla.",available:true},
+  {name:"Khamrah Waha",image:"img/khamrah-waha.jpg",description:"Fresh oasis twist: bright citrus and florals with warm amber and musk.",available:true}]},
+ {id:"24k",n:"24K 100ml",c:"Perfume Spray"},
+ {id:"kaws",n:"Karis",c:"Body spray",sec:"spray"},
+ {id:"dolbay",n:"Dolby",c:"Body spray",sec:"spray"},
+ {id:"storm",n:"Storm",c:"Body spray",sec:"spray"},
+ {id:"valentino",n:"Valentino",c:"Designer Perfume"},
+ {id:"nivea-rollon",n:"Nivea Roll-on",c:"Roll-on",sec:"rollon"},
+ {id:"oud-al-fursan",n:"Oud Al Fursan 100ml",c:"Daed Al Fursan · Perfume"},
+ {id:"4in1",n:"4-in-1 Perfume Set",c:"Gift Set"},
+ {id:"musk-gourmand",n:"Musk Gourmand",c:"Perfume"},
+ {id:"mirage",n:"Mirage",c:"Perfume"},
+ {id:"be-tres",n:"Be Tres",c:"Body mist",sec:"spray"},
+ {id:"monogotas",n:"Monogotas",c:"Body mist",sec:"spray"},
+ {id:"temptation",n:"Temptation",c:"Perfume"},
+ {id:"mufaj",n:"Mufaj 100ml",c:"Perfume"},
+ {id:"now-women",n:"Now Women 50ml",c:"Rave · Perfume"},
+ {id:"vintage-radio",n:"Vintage Radio",c:"Lattafa · Perfume"},
+ {id:"moor-man",n:"Moor Man",c:"Perfume"},
+ {id:"yara",n:"Yara",c:"Lattafa · Perfume"},
+ {id:"heaven-scent",n:"Heaven Scent",c:"Perfume"},
+ {id:"element",n:"Element",c:"Perfume"}];
+const skin = [
+ {id:"party-popper",n:"Party Popper",c:"Accessory"},
+ {id:"face-mask",n:"Face Mask",c:"Skincare"},
+ {id:"silicone-brush",n:"Silicone Face Brush (Small)",c:"Skincare tool"},
+ {id:"hand-sponge",n:"Hand Sponge",c:"Body care"},
+ {id:"mud-mask",n:"Mud Mask",c:"Skincare"},
+ {id:"mouth-spray",n:"Mouth Spray",c:"Oral care"},
+ {id:"sachet-mouthwash",n:"Sachet Mouthwash",c:"Oral care"},
+ {id:"pimple-patch",n:"Pimples Patch",c:"Skincare"},
+ {id:"diffuser",n:"Diffuser",c:"Home fragrance"},
+ {id:"serum",n:"Serum",c:"Skincare"}];
+let ALL={},LIST=[],SET={areas:[],pod:false,paystack:false},F={sec:"all",q:"",g:"",b:""};
+const fallback=[...products.map(x=>({slug:x.id,name:x.n,category:x.c,section:x.sec||"perfume",image:`img/${x.id}.jpg`,available:true,variants:x.variants||[],sizes:x.sec?[]:(x.sizes||["50ml","100ml"]),prices:{}})),...skin.map(x=>({slug:x.id,name:x.n,category:x.c,section:"skin",image:`img/${x.id}.jpg`,available:true,prices:{}}))];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa=m=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`;
+const naira=n=>"₦"+Number(n).toLocaleString("en-NG",{maximumFractionDigits:0});
+const money=n=>n==null?"To be confirmed":naira(n);
+const webp=s=>/^(img\/|api\/img\/)[\w.-]+\.(jpe?g|png|gif|webp)$/i.test(s)?s.replace(/\.(jpe?g|png|gif|webp)$/i,".webp"):"";
+const pic=(src,alt,eager)=>{const w=webp(src);return `<picture>${w?`<source srcset="${esc(w)}" type="image/webp">`:""}<img src="${esc(src)}" alt="${esc(alt)}" width="600" height="600" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`};
+let cart=JSON.parse(localStorage.getItem("oyinCart")||"{}");for(const k of Object.keys(cart))if(!k.includes("|")){cart[k+"||"]=cart[k];delete cart[k];}
+const save=()=>{localStorage.setItem("oyinCart",JSON.stringify(cart));render();};
+let VS={};
+const st=x=>VS[x.slug]||(VS[x.slug]={vi:0,size:(x.sizes||[])[0]||""});
+const keyOf=(slug,vi,size)=>[slug,vi??"",size??""].join("|");
+function priceOf(x,vi,size){size=size||"";if(vi!==""&&vi!=null){const v=(x.variants||[])[+vi];if(v&&v.prices&&v.prices[size]!=null)return v.prices[size];}const p=(x.prices||{})[size];return p==null?null:p}
+function itemOf(k){const [slug,vi,size]=k.split("|");const x=ALL[slug];if(!x)return null;const V=x.variants||[];
+ if(vi!==""&&vi!==undefined){const v=V[+vi];if(!v)return null;return{slug,vi:+vi,variant:v.name,size,name:v.name+(size?" "+size:""),image:v.image||x.image,available:x.available&&v.available,price:priceOf(x,vi,size)};}
+ if(V.length)return null;return{slug,vi:null,variant:"",size:size||"",name:x.name+(size?" "+size:""),image:x.image,available:x.available,price:priceOf(x,null,size)};}
+function curKey(x){const s=st(x);return keyOf(x.slug,(x.variants||[]).length?s.vi:"",s.size);}
+const btns=x=>{const it=itemOf(curKey(x));const ok=it&&it.available;return `<div class="pr${it&&it.price!=null?"":" req"}">${it&&it.price!=null?naira(it.price):"Price on request"}</div><button class="btn btn-gold" onclick="add('${esc(x.slug)}')" ${ok?"":"disabled"}>${ok?"Add to cart":"Sold out"}</button>
+${ok?`<a class="mini" target="_blank" rel="noopener" href="${wa(`Hello Oyin Luxe, I'd like to order: ${it.name}. Is it available?`)}">or ask on WhatsApp</a>`:""}`};
+const shortLabel=(prod,vname)=>{let label=String(vname||"");for(const w of String(prod||"").split(/\s+/).filter(Boolean)){const re=new RegExp("\\b"+w.replace(/[.*+?^${}()|[\\]\\]/g,"\\$&")+"\\b","gi");label=label.replace(re," ").trim()}label=label.replace(/\s+/g," ").trim();return label||vname};
+const scentsHtml=x=>{const V=x.variants||[];if(!V.length)return"";const s=st(x);return `<div class="scents" role="group" aria-label="Choose version"><div class="slbl">Choose version</div>${V.map((v,i)=>{const so=!v.available||!x.available;const lab=shortLabel(x.name,v.name);return `<button type="button" class="${i==s.vi?"on":""}${so?" so":""}" aria-pressed="${i==s.vi?"true":"false"}" onclick="pickVariant('${esc(x.slug)}',${i})">${esc(lab)}</button>`}).join("")}</div>`};
+const sizesHtml=x=>(x.sizes||[]).length?`<div class="sizes">${x.sizes.map(z=>`<button class="${st(x).size==z?"on":""}" onclick="pickSize('${esc(x.slug)}','${esc(z)}')">${esc(z)}</button>`).join("")}</div>`:"";
+const badges=x=>(x.best||x.newin)?`<div class="badges">${x.best?'<span class="bdg">Best seller</span>':""}${x.newin?'<span class="bdg n">New in</span>':""}</div>`:"";
+const more=`<button type="button" class="more" onclick="this.previousElementSibling.classList.toggle('open');this.textContent=this.textContent=='more'?'less':'more'">more</button>`;
+let EAGER=0;
+const card=(x,pre="")=>{const V=x.variants||[];const id=pre+x.slug;const eg=EAGER++<2;
+ if(V.length<2)return `<article class="card${x.available?"":" so"}" data-c="${esc(id)}"><div class="thumb">${pic((V[0]&&V[0].image)||x.image,x.name,eg)}${x.available?"":'<span class="sold">SOLD OUT</span>'}${badges(x)}</div>
+<div class="body"><span class="tag">${esc(x.category)}</span><h3>${esc(x.name)}</h3>${x.description?`<p class="desc">${esc(x.description)}</p>${more}`:""}${sizesHtml(x)}<div class="bb" style="display:contents">${btns(x)}</div></div></article>`;
+ const s=st(x),v=V[s.vi]||V[0];
+ return `<article class="card${x.available?"":" so"}" data-c="${esc(id)}" data-vs="${esc(x.slug)}"><div class="vs"><div class="track" onscroll="onSlide(this,'${esc(x.slug)}')">${V.map((v,i)=>`<div class="slide thumb${v.available&&x.available?"":" vso"}">${pic(v.image||x.image,v.name,eg&&i==0)}${v.available&&x.available?"":'<span class="sold">SOLD OUT</span>'}</div>`).join("")}</div>${badges(x)}
+<button class="arr l" aria-label="Previous" onclick="go(this,'${esc(x.slug)}',-1)">‹</button><button class="arr r" aria-label="Next" onclick="go(this,'${esc(x.slug)}',1)">›</button></div>
+<div class="dots">${V.map((_,i)=>`<button class="${i==s.vi?"on":""}" aria-label="Version ${i+1}" onclick="pickVariant('${esc(x.slug)}',${i})"></button>`).join("")}</div>
+<div class="body"><span class="tag">${esc(x.category)} · ${V.length} versions</span><h3 class="vname">${esc(v.name)}${v.available?"":' <small style="color:#5f4e46">(sold out)</small>'}</h3><p class="desc vdesc">${esc(v.description||x.description||"")}</p>${more}${scentsHtml(x)}${sizesHtml(x)}<div class="bb" style="display:contents">${btns(x)}</div></div></article>`};
+function refreshCard(slug){const x=ALL[slug];const s=st(x);
+ document.querySelectorAll(`[data-c$="${slug}"]`).forEach(el=>{if(el.dataset.c.replace(/^best-/,"")!==slug)return;
+  if(x.variants&&x.variants.length>1){const v=x.variants[s.vi];el.querySelector(".vname").innerHTML=esc(v.name)+(v.available?"":' <small style="color:#5f4e46">(sold out)</small>');el.querySelector(".vdesc").textContent=v.description||"";
+   el.querySelectorAll(".dots button").forEach((b,i)=>b.classList.toggle("on",i==s.vi));
+   el.querySelectorAll(".scents button").forEach((b,i)=>{b.classList.toggle("on",i==s.vi);b.setAttribute("aria-pressed",i==s.vi?"true":"false");});
+   const t=el.querySelector(".track");const want=s.vi*t.clientWidth;if(Math.abs(t.scrollLeft-want)>4)t.scrollTo({left:want,behavior:"smooth"});}
+  el.querySelectorAll(".sizes button").forEach(b=>b.classList.toggle("on",b.textContent==s.size));el.querySelector(".bb").innerHTML=btns(x);});}
+function onSlide(t,slug){clearTimeout(t._t);t._t=setTimeout(()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(i!==st(ALL[slug]).vi){VS[slug].vi=i;refreshCard(slug);}},80)}
+function go(b,slug,d){const x=ALL[slug],n=x.variants.length,s=st(x);s.vi=(s.vi+d+n)%n;refreshCard(slug);}
+function pickVariant(slug,i){const x=ALL[slug];if(!x||!x.variants||!x.variants[i])return;st(x).vi=+i;refreshCard(slug);}
+function pickSize(slug,z){st(ALL[slug]).size=z;refreshCard(slug);}
+const match=x=>{if(F.g&&x.gender!==F.g)return false;if(F.b&&x.brand!==F.b)return false;const q=F.q.trim().toLowerCase();if(!q)return true;
+ return [x.name,x.category,x.brand,x.description,...(x.variants||[]).map(v=>v.name)].join(" ").toLowerCase().includes(q)};
+function setList(list){LIST=list;ALL=Object.fromEntries(list.map(x=>[x.slug,x]));
+ const brands=[...new Set(list.map(x=>x.brand).filter(Boolean))].sort();const fb=document.getElementById("fb");fb.innerHTML='<option value="">All brands</option>'+brands.map(b=>`<option ${F.b==b?"selected":""}>${esc(b)}</option>`).join("");draw();}
+function draw(){EAGER=0;const L=LIST.filter(match);const secs={featured:"perfume",sprays:"spray",rollons:"rollon",skincare:"skin"};const grid={featured:"products",sprays:"sprayg",rollons:"rollong",skincare:"skin"};
+ const filtering=F.q||F.g||F.b;let shown=0;
+ for(const [id,sec] of Object.entries(secs)){const items=L.filter(x=>(x.section||"perfume")==sec);document.getElementById(grid[id]).innerHTML=items.map(x=>card(x)).join("");
+  const vis=(F.sec=="all"||F.sec==id)&&items.length>0;document.getElementById(id).hidden=!vis;if(vis)shown+=items.length;}
+ const best=LIST.filter(x=>x.best);document.getElementById("best").hidden=!(best.length&&!filtering&&F.sec=="all");document.getElementById("bestg").innerHTML=best.map(x=>card(x,"best-")).join("");
+ document.getElementById("noresult").hidden=shown>0;render();}
+function clearF(){F={sec:"all",q:"",g:"",b:""};q.value="";fg.value="";fb.value="";document.querySelectorAll("#chips button").forEach(y=>y.classList.toggle("on",y.dataset.f=="all"));draw()}
+function add(slug){const x=ALL[slug];if(!x)return;const k=curKey(x),it=itemOf(k);if(!it||!it.available)return;cart[k]=(cart[k]||0)+1;save();toast(it.name+" added to cart");}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();}
+function rm(id){delete cart[id];save();}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1600);}
+function openCart(o){document.getElementById("drawer").classList.toggle("open",o);document.getElementById("shade").classList.toggle("open",o);}
+const cartIds=()=>Object.keys(cart).filter(i=>{const it=itemOf(i);return it&&it.available});
+function subtotal(){let s=0;for(const i of cartIds()){const p=itemOf(i).price;if(p==null)return null;s+=p*cart[i]}return s}
+function render(){const all=Object.keys(cart).filter(i=>itemOf(i));const ids=cartIds();const n=ids.reduce((s,i)=>s+cart[i],0);
+document.getElementById("count").textContent=n;
+document.getElementById("items").innerHTML=all.length?all.map(i=>{const it=itemOf(i);return `<div class="ci"><img src="${esc(it.image)}" alt="" width="64" height="64" loading="lazy"><div class="cn">${esc(it.name)}${it.available?"":' <b style="color:#5f4e46">(sold out)</b>'}<div class="mut" style="font-weight:400;font-size:.85rem">${it.price!=null?naira(it.price)+" each":"Price on request"}</div><div class="q"><button onclick="qty('${esc(i)}',-1)" aria-label="Less">−</button><span>${cart[i]}</span><button onclick="qty('${esc(i)}',1)" aria-label="More">+</button><button class="rm" onclick="rm('${esc(i)}')">Remove</button></div></div></div>`}).join(""):'<p class="empty">Your cart is empty.</p>';
+const sb=subtotal();document.getElementById("dsum").innerHTML=ids.length?`<div class="line tot" style="border:0;margin:0;padding:0"><span>Subtotal</span><span>${money(sb)}</span></div>${sb==null?'<div class="mut" style="font-size:.8rem">Some prices are on request — we\'ll confirm your total.</div>':""}`:"";
+document.getElementById("send").disabled=!ids.length;
+document.getElementById("cwa").href=wa("Hello Oyin Luxe, I'd like to order:\n"+ids.map((i,k)=>`${k+1}. ${itemOf(i).name} × ${cart[i]}`).join("\n"));document.getElementById("cwa").hidden=!ids.length;}
+/* ---------- views ---------- */
+const VIEWS=["checkout","order","track"];
+function route(){const h=location.hash.slice(1).split("?")[0];VIEWS.forEach(v=>document.getElementById("v-"+v).classList.toggle("open",v==h));document.body.style.overflow=VIEWS.includes(h)?"hidden":"";
+ if(h=="checkout")showCheckout();if(h=="order")showOrder();if(h=="track")showTrack();}
+function closeView(){history.pushState("",document.title,location.pathname+location.search);route()}
+addEventListener("hashchange",route);
+function showCheckout(){const ids=cartIds();if(!ids.length){document.getElementById("co-items").innerHTML='<p class="mut">Your cart is empty. <a href="#" onclick="closeView();return false" style="color:#5f4e46">Continue shopping</a></p>';document.getElementById("co-btn").disabled=true;}else document.getElementById("co-btn").disabled=false;
+ if(ids.length)document.getElementById("co-items").innerHTML=ids.map(i=>{const it=itemOf(i);return `<div class="line"><span>${esc(it.name)} × ${cart[i]}</span><span>${it.price!=null?naira(it.price*cart[i]):'<span class="mut">Price on request</span>'}</span></div>`}).join("");
+ const sel=document.getElementById("co-area"),cur=sel.value;sel.innerHTML='<option value="">Choose your area…</option>'+SET.areas.map(a=>`<option ${a.name==cur?"selected":""}>${esc(a.name)}</option>`).join("");
+ const pay=document.getElementById("co-pay"),pc=(pay.querySelector("input:checked")||{}).value||"bank";
+ const opts=[["bank","Bank transfer","Pay into our business account — details shown after you order."]];if(SET.pod)opts.push(["pod","Pay on delivery","Pay cash or transfer when your order arrives."]);if(SET.paystack)opts.push(["paystack","Pay online (card / bank)","Secure payment with Paystack once your total is confirmed."]);
+ pay.innerHTML=opts.map(([v,t,d])=>`<label><input type="radio" name="pay" value="${v}" ${v==pc||(!opts.some(o=>o[0]==pc)&&v=="bank")?"checked":""} onchange="coTotals()"><span><b>${t}</b><small>${d}</small></span></label>`).join("");
+ const last=JSON.parse(localStorage.getItem("oyinMe")||"{}");for(const k of["name","phone","email","addr"]){const el=document.getElementById("co-"+k);if(!el.value&&last[k])el.value=last[k]}if(last.area&&!sel.value)sel.value=last.area;
+ coTotals();}
+function areaFee(){const a=SET.areas.find(a=>a.name==document.getElementById("co-area").value);return a?(a.fee===""||a.fee==null?undefined:+a.fee):null}
+function coTotals(){const sb=subtotal(),fee=areaFee();const tot=(sb!=null&&typeof fee=="number")?sb+fee:null;
+ document.getElementById("co-tot").innerHTML=`<div class="line"><span>Subtotal</span><span>${money(sb)}</span></div><div class="line"><span>Delivery</span><span>${fee===null?'<span class="mut">Choose area</span>':fee===undefined?'<span class="mut">Confirmed on WhatsApp</span>':naira(fee)}</span></div><div class="line tot"><span>Total</span><span>${money(tot)}</span></div>${tot==null?'<p class="mut" style="font-size:.82rem;margin-top:6px">We\'ll confirm your final total on WhatsApp before you pay.</p>':""}`;}
+async function placeOrder(e){e.preventDefault();const err=document.getElementById("co-err");err.textContent="";const ids=cartIds();if(!ids.length)return;
+ const g=k=>document.getElementById("co-"+k).value.trim();const phone=g("phone");if(phone.replace(/\D/g,"").length<7){err.textContent="Please enter a valid phone number.";return}
+ const btn=document.getElementById("co-btn");btn.disabled=true;btn.textContent="Placing order…";
+ try{const r=await fetch("api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:g("name"),phone,email:g("email"),address:g("addr"),area:g("area"),notes:g("notes"),payment:(document.querySelector("#co-pay input:checked")||{}).value||"bank",items:ids.map(i=>{const it=itemOf(i);return{slug:it.slug,vi:it.vi,size:it.size,qty:cart[i]}})})});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||"Could not place your order. Please try again or order on WhatsApp.");
+  localStorage.setItem("oyinMe",JSON.stringify({name:g("name"),phone,email:g("email"),addr:g("addr"),area:g("area")}));
+  localStorage.setItem("oyinLast",JSON.stringify({no:d.order_no,phone,order:d}));cart={};save();document.getElementById("co-notes").value="";location.hash="order";
+ }catch(x){err.textContent=x.message}finally{btn.disabled=false;btn.textContent="Place order"}}
+const STL={new:"Order placed",confirmed:"Confirmed",paid:"Paid",on_the_way:"On the way",delivered:"Delivered",cancelled:"Cancelled"};
+const PAYL={bank:"Bank transfer",pod:"Pay on delivery",paystack:"Online payment"};
+const sumHtml=o=>`${o.items.map(i=>`<div class="line"><span>${esc(i.name)} × ${i.qty}</span><span>${i.price!=null?naira(i.price*i.qty):'<span class="mut">on request</span>'}</span></div>`).join("")}<div class="line"><span>Delivery${o.area?" · "+esc(o.area):""}</span><span>${o.fee!=null?naira(o.fee):'<span class="mut">to be confirmed</span>'}</span></div><div class="line tot"><span>Total</span><span>${o.total!=null?naira(o.total):"To be confirmed"}</span></div>`;
+function waMsg(o){return `Hello Oyin Luxe, I just placed order ${o.order_no} on your website:\n`+o.items.map((i,k)=>`${k+1}. ${i.name} × ${i.qty}`).join("\n")+`\nTotal: ${o.total!=null?naira(o.total):"to be confirmed"}\nPayment: ${PAYL[o.payment]||o.payment}\nName: ${o.name||""}`}
+async function refetch(no,phone){const r=await fetch("api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_no:no,phone})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||"Not found");return d}
+async function showOrder(){const L=JSON.parse(localStorage.getItem("oyinLast")||"null");const el=document.getElementById("ord");if(!L){el.innerHTML='<p class="mut">No recent order. <a href="#track" style="color:#5f4e46">Track an order</a></p>';return}
+ let o=L.order;drawOrder(o,L.phone);try{o=await refetch(L.no,L.phone);L.order=o;localStorage.setItem("oyinLast",JSON.stringify(L));drawOrder(o,L.phone)}catch(e){}}
+function bankHtml(){return SET.bank_number?`<div class="bank"><div><span class="mut">Bank</span><b>${esc(SET.bank_bank)}</b></div><div><span class="mut">Account number</span><span><b id="acno">${esc(SET.bank_number)}</b><button class="copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(SET.bank_number)}');toast('Copied')">Copy</button></span></div><div><span class="mut">Account name</span><b>${esc(SET.bank_name)}</b></div></div>`:`<p class="mut">We'll send our official account details on WhatsApp. Tap “Also send on WhatsApp” below.</p>`}
+function drawOrder(o,phone){const el=document.getElementById("ord");let pay="";
+ if(o.paid)pay=`<div class="box"><h3>✅ Payment received</h3><p class="mut">Thank you! We're preparing your order.</p></div>`;
+ else if(o.payment=="bank")pay=`<div class="box"><h3>💳 Pay by bank transfer</h3>${o.total!=null?`<p>Amount: <b style="color:#5f4e46">${naira(o.total)}</b></p>`:`<p class="mut">Your total will be confirmed on WhatsApp first. You can pay once we confirm.</p>`}${bankHtml()}<p class="mut" style="font-size:.85rem;margin-top:8px">Use <b>${esc(o.order_no)}</b> as the transfer description.</p>${o.paid_claim?'<p style="margin-top:10px">✔ Thanks — we\'ll confirm your payment shortly.</p>':`<button class="bigbtn bo" onclick="claimPaid('${esc(o.order_no)}')">I have paid</button>`}</div>`;
+ else if(o.payment=="pod")pay=`<div class="box"><h3>🚚 Pay on delivery</h3><p class="mut">Pay when your order arrives. We'll call to confirm before dispatch.</p></div>`;
+ else if(o.payment=="paystack")pay=`<div class="box"><h3>💳 Pay online</h3>${o.total!=null&&SET.paystack?`<button class="bigbtn bp" onclick="payNow('${esc(o.order_no)}')">Pay ${naira(o.total)} now</button>`:'<p class="mut">We\'ll confirm your total on WhatsApp, then you can pay.</p>'}</div>`;
+ el.innerHTML=`<div class="ok"><div class="ic">🎉</div><h3>Thank you${o.name?", "+esc(o.name.split(" ")[0]):""}!</h3><p class="mut">Your order number is</p><div class="ono">${esc(o.order_no)}</div><p class="mut" style="font-size:.85rem">Save it to track your order.</p></div>
+ <div class="box"><h3>Order summary</h3>${sumHtml(o)}</div>${pay}
+ <a class="bigbtn bw" target="_blank" rel="noopener" href="${wa(waMsg(o))}">Also send on WhatsApp</a>
+ <a class="bigbtn bo" href="#track?no=${encodeURIComponent(o.order_no)}">Track this order</a>
+ <a class="bigbtn" style="color:var(--muted)" href="#" onclick="closeView();return false">Continue shopping</a>`;}
+async function claimPaid(no){const L=JSON.parse(localStorage.getItem("oyinLast")||"{}");try{const r=await fetch("api/orders/claim-paid",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_no:no,phone:L.phone})});const d=await r.json();if(!r.ok)throw new Error(d.detail);L.order=d;localStorage.setItem("oyinLast",JSON.stringify(L));drawOrder(d,L.phone);toast("Thanks! We'll confirm your payment.")}catch(e){alert(e.message||"Please try again")}}
+function loadPS(){return new Promise((ok,no)=>{if(window.PaystackPop)return ok();const s=document.createElement("script");s.src="https://js.paystack.co/v1/inline.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function payNow(no){const L=JSON.parse(localStorage.getItem("oyinLast")||"{}");try{await loadPS();const r=await fetch("api/paystack/init",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_no:no,phone:L.phone})});const d=await r.json();if(!r.ok)throw new Error(d.detail);
+ PaystackPop.setup({key:d.key,email:d.email,amount:d.amount,currency:d.currency,ref:d.ref,callback:function(res){fetch("api/paystack/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:d.ref})}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(ok){L.order=j.order;localStorage.setItem("oyinLast",JSON.stringify(L));drawOrder(j.order,L.phone);toast("Payment confirmed ✓")}else alert(j.detail||"We couldn't confirm the payment yet. Message us on WhatsApp.")})},onClose:function(){}}).openIframe();
+ }catch(e){alert(e.message||"Online payment is unavailable right now.")}}
+function showTrack(){const p=new URLSearchParams(location.hash.split("?")[1]||"");const L=JSON.parse(localStorage.getItem("oyinLast")||"null");const me=JSON.parse(localStorage.getItem("oyinMe")||"{}");
+ const no=p.get("no")||(L&&L.no)||"";if(no&&!document.getElementById("tr-no").value)document.getElementById("tr-no").value=no;if(!document.getElementById("tr-ph").value)document.getElementById("tr-ph").value=(L&&L.phone)||me.phone||"";
+ if(p.get("no")&&document.getElementById("tr-ph").value)doTrack();}
+async function doTrack(e){e&&e.preventDefault();const err=document.getElementById("tr-err"),res=document.getElementById("tr-res");err.textContent="";
+ try{const o=await refetch(document.getElementById("tr-no").value,document.getElementById("tr-ph").value);const H={};(o.history||[]).forEach(h=>H[h.s]=h.t);
+  const steps=["new","confirmed","paid","on_the_way","delivered"];if(o.payment=="pod"&&!H.paid)steps.splice(2,1);
+  const ci=o.status=="cancelled"?-1:steps.indexOf(o.status);const reached=s=>s=="paid"?!!(H.paid||o.paid):!!(H[s]||steps.indexOf(s)<=ci);
+  const tm=t=>t?new Date(t*1000).toLocaleString("en-NG",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+  res.innerHTML=`<div class="box"><div class="line"><span>Order</span><b>${esc(o.order_no)}</b></div><div class="line"><span>Status</span><b style="color:#5f4e46">${STL[o.status]||o.status}</b></div>
+  ${o.status=="cancelled"?`<p style="margin-top:10px">This order was cancelled${H.cancelled?" on "+tm(H.cancelled):""}. Message us on WhatsApp if you have questions.</p>`:`<ul class="tl" style="margin-top:14px">${steps.map((s,i)=>`<li class="${reached(s)?"done":""} ${i==ci?"cur":""}"><b>${STL[s]}</b><small>${tm(H[s])}</small></li>`).join("")}</ul>`}</div>
+  <div class="box"><h3>Items</h3>${sumHtml(o)}<p class="mut" style="font-size:.85rem;margin-top:8px">Payment: ${PAYL[o.payment]||"—"}${o.paid?" · ✅ Paid":""}</p></div>
+  <a class="bigbtn bw" target="_blank" rel="noopener" href="${wa("Hello Oyin Luxe, I'm asking about my order "+o.order_no)}">Ask about this order on WhatsApp</a>`;
+ }catch(x){res.innerHTML="";err.textContent=x.message}}
+/* ---------- settings-driven content ---------- */
+function applySettings(s){SET=s;document.getElementById("deltext").textContent=s.delivery_text||"";document.getElementById("rettext").textContent=s.returns_text||"";
+ const fees=(s.areas||[]).filter(a=>a.fee!==""&&a.fee!=null);document.getElementById("feelist").innerHTML=fees.map(a=>`<div class="line"><span>${esc(a.name)}</span><span>${naira(a.fee)}</span></div>`).join("");
+ const ig=(s.instagram||"").trim().replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/\/.*$/,"");document.getElementById("igline").hidden=!ig;if(ig){const a=document.getElementById("iglink");a.textContent="@"+ig;a.href="https://instagram.com/"+encodeURIComponent(ig)}
+ document.getElementById("faqpay").textContent="Bank transfer to our official business account shown after you order"+(s.pod?", pay on delivery":"")+(s.paystack?", or pay online by card/bank with Paystack":"")+". Never pay into an account not shown on this site or confirmed by us.";
+ route();}
+function drawReviews(R){document.getElementById("reviews").hidden=!R.length;document.getElementById("revs").innerHTML=R.map(r=>`<div class="rev">${r.image?`<img src="${esc(r.image)}" alt="Customer review screenshot" loading="lazy">`:""}${r.text?`<div class="stars" aria-label="5 stars">★★★★★</div><p>“${esc(r.text)}”</p>`:""}${r.name?`<footer>— ${esc(r.name)}</footer>`:""}</div>`).join("")}
+setList(fallback);
+fetch("api/products").then(r=>r.ok?r.json():Promise.reject()).then(l=>{if(Array.isArray(l)&&l.length)setList(l);route()}).catch(()=>route());
+fetch("api/settings").then(r=>r.json()).then(applySettings).catch(()=>{});
+fetch("api/reviews").then(r=>r.json()).then(drawReviews).catch(()=>{});
+document.querySelectorAll("[data-wa]").forEach(el=>{el.href=wa(el.dataset.wa);el.target="_blank";el.rel="noopener";});
+document.getElementById("yr").textContent=new Date().getFullYear();
+if(location.hash==="#cart")openCart(true);
+(function(){var b=document.querySelectorAll('#chips button');var hd=document.querySelector('header');function hh(){document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}hh();addEventListener('resize',hh);
+b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.toggle('on',y==x)});F.sec=x.dataset.f;draw();var t=document.getElementById(F.sec=='all'?'featured':F.sec);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth'})}})})();
+</script>
+</body>
+</html>
