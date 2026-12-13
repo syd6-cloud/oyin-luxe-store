@@ -109,7 +109,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));watch();
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const naira=n=>"₦"+Number(n).toLocaleString("en-NG");
-fetch("api/products").then(r=>r.json()).then(ps=>{
+const loadProducts=fetch("api/products").then(r=>r.ok?r.json():Promise.reject()).then(l=>Array.isArray(l)&&l.length?l:Promise.reject()).catch(()=>fetch("products.json").then(r=>r.json()));
+loadProducts.then(ps=>{
  const pick=["khamrah","yara","supremacy-not-only-intense","valentino","qaed","vintage","temptation","karis"];
  let list=ps.filter(p=>p.available&&p.section==="perfume");
  list=list.slice(0,8);

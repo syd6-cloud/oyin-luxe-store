@@ -1,0 +1,387 @@
+[
+ {
+  "slug": "khamrah",
+  "name": "Lattafa Khamrah",
+  "category": "Lattafa · Eau de Parfum",
+  "section": "perfume",
+  "image": "img/khamrah.jpg",
+  "available": true,
+  "variants": [
+   {
+    "name": "Khamrah Original",
+    "image": "img/khamrah.jpg",
+    "description": "Sweet and spicy: cinnamon, dates and praline over warm vanilla and tonka.",
+    "available": true
+   },
+   {
+    "name": "Khamrah Qahwa",
+    "image": "img/khamrah-qahwa.jpg",
+    "description": "Coffee twist: cardamom, ginger and cinnamon with roasted Arabica coffee and vanilla.",
+    "available": true
+   },
+   {
+    "name": "Khamrah Waha",
+    "image": "img/khamrah-waha.jpg",
+    "description": "Fresh oasis twist: bright citrus and florals with warm amber and musk.",
+    "available": true
+   }
+  ],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "24k",
+  "name": "24K 100ml",
+  "category": "Perfume Spray",
+  "section": "perfume",
+  "image": "img/24k.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "kaws",
+  "name": "Karis",
+  "category": "Body spray",
+  "section": "spray",
+  "image": "img/kaws.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [],
+  "prices": {}
+ },
+ {
+  "slug": "dolbay",
+  "name": "Dolby",
+  "category": "Body spray",
+  "section": "spray",
+  "image": "img/dolbay.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [],
+  "prices": {}
+ },
+ {
+  "slug": "storm",
+  "name": "Storm",
+  "category": "Body spray",
+  "section": "spray",
+  "image": "img/storm.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [],
+  "prices": {}
+ },
+ {
+  "slug": "valentino",
+  "name": "Valentino",
+  "category": "Designer Perfume",
+  "section": "perfume",
+  "image": "img/valentino.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "nivea-rollon",
+  "name": "Nivea Roll-on",
+  "category": "Roll-on",
+  "section": "rollon",
+  "image": "img/nivea-rollon.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [],
+  "prices": {}
+ },
+ {
+  "slug": "oud-al-fursan",
+  "name": "Oud Al Fursan 100ml",
+  "category": "Daed Al Fursan · Perfume",
+  "section": "perfume",
+  "image": "img/oud-al-fursan.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "4in1",
+  "name": "4-in-1 Perfume Set",
+  "category": "Gift Set",
+  "section": "perfume",
+  "image": "img/4in1.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "musk-gourmand",
+  "name": "Musk Gourmand",
+  "category": "Perfume",
+  "section": "perfume",
+  "image": "img/musk-gourmand.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "mirage",
+  "name": "Mirage",
+  "category": "Perfume",
+  "section": "perfume",
+  "image": "img/mirage.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "be-tres",
+  "name": "Be Tres",
+  "category": "Body mist",
+  "section": "spray",
+  "image": "img/be-tres.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [],
+  "prices": {}
+ },
+ {
+  "slug": "monogotas",
+  "name": "Monogotas",
+  "category": "Body mist",
+  "section": "spray",
+  "image": "img/monogotas.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [],
+  "prices": {}
+ },
+ {
+  "slug": "temptation",
+  "name": "Temptation",
+  "category": "Perfume",
+  "section": "perfume",
+  "image": "img/temptation.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "mufaj",
+  "name": "Mufaj 100ml",
+  "category": "Perfume",
+  "section": "perfume",
+  "image": "img/mufaj.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "now-women",
+  "name": "Now Women 50ml",
+  "category": "Rave · Perfume",
+  "section": "perfume",
+  "image": "img/now-women.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "vintage-radio",
+  "name": "Vintage Radio",
+  "category": "Lattafa · Perfume",
+  "section": "perfume",
+  "image": "img/vintage-radio.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "moor-man",
+  "name": "Moor Man",
+  "category": "Perfume",
+  "section": "perfume",
+  "image": "img/moor-man.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "yara",
+  "name": "Yara",
+  "category": "Lattafa · Perfume",
+  "section": "perfume",
+  "image": "img/yara.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "heaven-scent",
+  "name": "Heaven Scent",
+  "category": "Perfume",
+  "section": "perfume",
+  "image": "img/heaven-scent.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "element",
+  "name": "Element",
+  "category": "Perfume",
+  "section": "perfume",
+  "image": "img/element.jpg",
+  "available": true,
+  "variants": [],
+  "sizes": [
+   "50ml",
+   "100ml"
+  ],
+  "prices": {}
+ },
+ {
+  "slug": "party-popper",
+  "name": "Party Popper",
+  "category": "Accessory",
+  "section": "skin",
+  "image": "img/party-popper.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "face-mask",
+  "name": "Face Mask",
+  "category": "Skincare",
+  "section": "skin",
+  "image": "img/face-mask.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "silicone-brush",
+  "name": "Silicone Face Brush (Small)",
+  "category": "Skincare tool",
+  "section": "skin",
+  "image": "img/silicone-brush.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "hand-sponge",
+  "name": "Hand Sponge",
+  "category": "Body care",
+  "section": "skin",
+  "image": "img/hand-sponge.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "mud-mask",
+  "name": "Mud Mask",
+  "category": "Skincare",
+  "section": "skin",
+  "image": "img/mud-mask.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "mouth-spray",
+  "name": "Mouth Spray",
+  "category": "Oral care",
+  "section": "skin",
+  "image": "img/mouth-spray.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "sachet-mouthwash",
+  "name": "Sachet Mouthwash",
+  "category": "Oral care",
+  "section": "skin",
+  "image": "img/sachet-mouthwash.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "pimple-patch",
+  "name": "Pimples Patch",
+  "category": "Skincare",
+  "section": "skin",
+  "image": "img/pimple-patch.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "diffuser",
+  "name": "Diffuser",
+  "category": "Home fragrance",
+  "section": "skin",
+  "image": "img/diffuser.jpg",
+  "available": true,
+  "prices": {}
+ },
+ {
+  "slug": "serum",
+  "name": "Serum",
+  "category": "Skincare",
+  "section": "skin",
+  "image": "img/serum.jpg",
+  "available": true,
+  "prices": {}
+ }
+]

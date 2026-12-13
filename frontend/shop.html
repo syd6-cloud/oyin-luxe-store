@@ -208,7 +208,9 @@ header{background:rgba(253,245,235,.7)!important;backdrop-filter:blur(22px) satu
 
 <section id="delivery"><div class="wrap">
 <div class="title"><h2>Delivery &amp; Returns</h2></div>
-<div class="info"><div class="box"><h3>🚚 Delivery</h3><p id="deltext"></p><div id="feelist" style="margin-top:10px"></div></div><div class="box"><h3>↩️ Returns &amp; our promise</h3><p id="rettext"></p></div></div>
+<div class="info"><div class="box"><h3>🚚 Delivery</h3><p id="deltext">Lagos: same-day or next-day delivery by dispatch rider.
+Outside Lagos: nationwide waybill, usually 1–4 working days.
+Delivery fee depends on your area and is confirmed before dispatch.</p><div id="feelist" style="margin-top:10px"></div></div><div class="box"><h3>↩️ Returns &amp; our promise</h3><p id="rettext">All our perfumes are 100% original. If an item arrives damaged or wrong, message us on WhatsApp within 24 hours of delivery with a photo and we'll replace it. Opened or used items can't be returned.</p></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap faq">
@@ -258,6 +260,7 @@ header{background:rgba(253,245,235,.7)!important;backdrop-filter:blur(22px) satu
 <div id="tr-res"></div></div></div>
 
 <script>
+let STATIC=false;
 const WA_NUMBER="2348000000000";   // placeholder: set the shop's WhatsApp number
 const products = [
  {id:"khamrah",n:"Lattafa Khamrah",c:"Lattafa · Eau de Parfum",sizes:["50ml","100ml"],variants:[
@@ -295,7 +298,7 @@ const skin = [
  {id:"pimple-patch",n:"Pimples Patch",c:"Skincare"},
  {id:"diffuser",n:"Diffuser",c:"Home fragrance"},
  {id:"serum",n:"Serum",c:"Skincare"}];
-let ALL={},LIST=[],SET={areas:[],pod:false,paystack:false},F={sec:"all",q:"",g:"",b:""};
+let ALL={},LIST=[],SET={areas:[{name:"Lagos Mainland",fee:""},{name:"Lagos Island",fee:""},{name:"Ogun State",fee:""},{name:"Other states (nationwide)",fee:""}],pod:false,paystack:false,delivery_text:"Lagos: same-day or next-day delivery by dispatch rider.\nOutside Lagos: nationwide waybill, usually 1–4 working days.\nDelivery fee depends on your area and is confirmed before dispatch.",returns_text:"All our perfumes are 100% original. If an item arrives damaged or wrong, message us on WhatsApp within 24 hours of delivery with a photo and we'll replace it. Opened or used items can't be returned."},F={sec:"all",q:"",g:"",b:""};
 const fallback=[...products.map(x=>({slug:x.id,name:x.n,category:x.c,section:x.sec||"perfume",image:`img/${x.id}.jpg`,available:true,variants:x.variants||[],sizes:x.sec?[]:(x.sizes||["50ml","100ml"]),prices:{}})),...skin.map(x=>({slug:x.id,name:x.n,category:x.c,section:"skin",image:`img/${x.id}.jpg`,available:true,prices:{}}))];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa=m=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`;
@@ -388,7 +391,10 @@ async function placeOrder(e){e.preventDefault();const err=document.getElementByI
   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||"Could not place your order. Please try again or order on WhatsApp.");
   localStorage.setItem("oyinMe",JSON.stringify({name:g("name"),phone,email:g("email"),addr:g("addr"),area:g("area")}));
   localStorage.setItem("oyinLast",JSON.stringify({no:d.order_no,phone,order:d}));cart={};save();document.getElementById("co-notes").value="";location.hash="order";
- }catch(x){err.textContent=x.message}finally{btn.disabled=false;btn.textContent="Place order"}}
+ }catch(x){if(STATIC){err.textContent="Online checkout isn't available on this page. Please send your cart on WhatsApp using the button below and we'll confirm your order.";
+   let wl=document.getElementById("co-wa");if(!wl){wl=document.createElement("a");wl.id="co-wa";wl.className="bigbtn bw";wl.target="_blank";wl.rel="noopener";btn.insertAdjacentElement("afterend",wl)}
+   wl.href=wa("Hello Oyin Luxe, I'd like to order:\n"+ids.map((i,k)=>(k+1)+". "+itemOf(i).name+" × "+cart[i]).join("\n")+"\nName: "+g("name")+"\nPhone: "+phone+"\nAddress: "+g("addr")+"\nArea: "+g("area"));wl.textContent="Send this order on WhatsApp";wl.hidden=false;}
+  else err.textContent=x.message}finally{btn.disabled=false;btn.textContent="Place order"}}
 const STL={new:"Order placed",confirmed:"Confirmed",paid:"Paid",on_the_way:"On the way",delivered:"Delivered",cancelled:"Cancelled"};
 const PAYL={bank:"Bank transfer",pod:"Pay on delivery",paystack:"Online payment"};
 const sumHtml=o=>`${o.items.map(i=>`<div class="line"><span>${esc(i.name)} × ${i.qty}</span><span>${i.price!=null?naira(i.price*i.qty):'<span class="mut">on request</span>'}</span></div>`).join("")}<div class="line"><span>Delivery${o.area?" · "+esc(o.area):""}</span><span>${o.fee!=null?naira(o.fee):'<span class="mut">to be confirmed</span>'}</span></div><div class="line tot"><span>Total</span><span>${o.total!=null?naira(o.total):"To be confirmed"}</span></div>`;
@@ -424,7 +430,7 @@ async function doTrack(e){e&&e.preventDefault();const err=document.getElementByI
   ${o.status=="cancelled"?`<p style="margin-top:10px">This order was cancelled${H.cancelled?" on "+tm(H.cancelled):""}. Message us on WhatsApp if you have questions.</p>`:`<ul class="tl" style="margin-top:14px">${steps.map((s,i)=>`<li class="${reached(s)?"done":""} ${i==ci?"cur":""}"><b>${STL[s]}</b><small>${tm(H[s])}</small></li>`).join("")}</ul>`}</div>
   <div class="box"><h3>Items</h3>${sumHtml(o)}<p class="mut" style="font-size:.85rem;margin-top:8px">Payment: ${PAYL[o.payment]||"—"}${o.paid?" · ✅ Paid":""}</p></div>
   <a class="bigbtn bw" target="_blank" rel="noopener" href="${wa("Hello Oyin Luxe, I'm asking about my order "+o.order_no)}">Ask about this order on WhatsApp</a>`;
- }catch(x){res.innerHTML="";err.textContent=x.message}}
+ }catch(x){res.innerHTML="";err.textContent=STATIC?"Order tracking isn't available on this page. Please message us on WhatsApp with your order number and we'll update you.":x.message}}
 /* ---------- settings-driven content ---------- */
 function applySettings(s){SET=s;document.getElementById("deltext").textContent=s.delivery_text||"";document.getElementById("rettext").textContent=s.returns_text||"";
  const fees=(s.areas||[]).filter(a=>a.fee!==""&&a.fee!=null);document.getElementById("feelist").innerHTML=fees.map(a=>`<div class="line"><span>${esc(a.name)}</span><span>${naira(a.fee)}</span></div>`).join("");
@@ -433,8 +439,8 @@ function applySettings(s){SET=s;document.getElementById("deltext").textContent=s
  route();}
 function drawReviews(R){document.getElementById("reviews").hidden=!R.length;document.getElementById("revs").innerHTML=R.map(r=>`<div class="rev">${r.image?`<img src="${esc(r.image)}" alt="Customer review screenshot" loading="lazy">`:""}${r.text?`<div class="stars" aria-label="5 stars">★★★★★</div><p>“${esc(r.text)}”</p>`:""}${r.name?`<footer>— ${esc(r.name)}</footer>`:""}</div>`).join("")}
 setList(fallback);
-fetch("api/products").then(r=>r.ok?r.json():Promise.reject()).then(l=>{if(Array.isArray(l)&&l.length)setList(l);route()}).catch(()=>route());
-fetch("api/settings").then(r=>r.json()).then(applySettings).catch(()=>{});
+fetch("api/products").then(r=>r.ok?r.json():Promise.reject()).then(l=>{if(Array.isArray(l)&&l.length)setList(l);route()}).catch(()=>fetch("products.json").then(r=>r.ok?r.json():Promise.reject()).then(l=>{if(Array.isArray(l)&&l.length)setList(l)}).catch(()=>{}).finally(()=>route()));
+fetch("api/settings").then(r=>r.ok?r.json():Promise.reject()).then(applySettings).catch(()=>{STATIC=true;applySettings(SET)});
 fetch("api/reviews").then(r=>r.json()).then(drawReviews).catch(()=>{});
 document.querySelectorAll("[data-wa]").forEach(el=>{el.href=wa(el.dataset.wa);el.target="_blank";el.rel="noopener";});
 document.getElementById("yr").textContent=new Date().getFullYear();
